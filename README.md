@@ -11,7 +11,7 @@ A local on-device packet tunnel for iOS that lets apps reach the iPhone's own se
 [![Build Manfath](https://github.com/hfip/Manfath/actions/workflows/build.yml/badge.svg)](https://github.com/hfip/Manfath/actions/workflows/build.yml)
 ![iOS 16+](https://img.shields.io/badge/iOS-16%2B-blue)
 ![Swift](https://img.shields.io/badge/Swift-5-orange)
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-green)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-green)](LICENSE)
 
 [English](#english) · [العربية](#العربية)
 
@@ -107,7 +107,7 @@ Everything stays on the device. There is no server, no account, no analytics, an
 
 ### License
 
-Manfath is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). In plain terms: you are free to use, modify, and share it for personal, educational, and other noncommercial purposes, as long as the license terms and the required copyright notice stay with it. Selling it or using it for commercial or monetary purposes requires separate permission from the project owner. Note that this is a source-available noncommercial license, not an OSI-approved open-source license.
+Manfath is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE). In plain terms: you are free to use, modify, distribute, and sell it, including for commercial purposes. In return, if you distribute a modified version, you must make its complete source code available under the same GPL-3.0 license, with the copyright and license notices kept intact.
 
 ---
 
@@ -209,6 +209,6 @@ bash scripts/build_ipa.sh
 
 ### الرخصة
 
-Manfath مرخّص بموجب [PolyForm Noncommercial License 1.0.0](LICENSE). باختصار: حر للاستخدام الشخصي والتعليمي وغير الربحي، وللتعديل والمشاركة، مع بقاء شروط الرخصة وإشعار الحقوق المطلوب. وممنوع بيعه أو استخدامه تجارياً أو مادياً دون إذن منفصل من صاحب المشروع. تنبيه: هذه رخصة غير تجارية للمصدر المتاح، وليست رخصة مفتوحة المصدر بالمعنى المعتمد من OSI.
+Manfath مرخّص بموجب [رخصة جنو العمومية الإصدار الثالث (GPL-3.0)](LICENSE). باختصار: حر للاستخدام والتعديل والتوزيع والبيع، بما فيه الاستخدام التجاري. وفي المقابل، من يوزّع نسخة معدّلة ملزم بإتاحة كودها المصدري كاملاً بنفس رخصة GPL-3.0، مع بقاء إشعارات الحقوق والرخصة.
 
 </div>
