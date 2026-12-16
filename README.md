@@ -4,13 +4,14 @@
 
 # Manfath
 
-**A local on-device tunnel for iPhone — reach your own device's services at `10.7.0.1`.**
+A local on-device packet tunnel for iOS that lets apps reach the iPhone's own services at 10.7.0.1 — no external server, and no internet traffic through the tunnel.
 
 **نفق محلي داخل الآيفون — للوصول إلى خدمات الجهاز نفسه عبر `10.7.0.1`.**
 
 [![Build Manfath](https://github.com/hfip/Manfath/actions/workflows/build.yml/badge.svg)](https://github.com/hfip/Manfath/actions/workflows/build.yml)
 ![iOS 16+](https://img.shields.io/badge/iOS-16%2B-blue)
 ![Swift](https://img.shields.io/badge/Swift-5-orange)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-green)](LICENSE)
 
 [English](#english) · [العربية](#العربية)
 
@@ -106,7 +107,7 @@ Everything stays on the device. There is no server, no account, no analytics, an
 
 ### License
 
-No license file is included yet; all rights are reserved by the repository owner unless a license is added.
+Manfath is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). In plain terms: you are free to use, modify, and share it for personal, educational, and other noncommercial purposes, as long as the license terms and the required copyright notice stay with it. Selling it or using it for commercial or monetary purposes requires separate permission from the project owner. Note that this is a source-available noncommercial license, not an OSI-approved open-source license.
 
 ---
 
@@ -208,6 +209,6 @@ bash scripts/build_ipa.sh
 
 ### الرخصة
 
-لا يوجد ملف رخصة بعد؛ جميع الحقوق محفوظة لصاحب المستودع ما لم تُضف رخصة.
+Manfath مرخّص بموجب [PolyForm Noncommercial License 1.0.0](LICENSE). باختصار: حر للاستخدام الشخصي والتعليمي وغير الربحي، وللتعديل والمشاركة، مع بقاء شروط الرخصة وإشعار الحقوق المطلوب. وممنوع بيعه أو استخدامه تجارياً أو مادياً دون إذن منفصل من صاحب المشروع. تنبيه: هذه رخصة غير تجارية للمصدر المتاح، وليست رخصة مفتوحة المصدر بالمعنى المعتمد من OSI.
 
 </div>
