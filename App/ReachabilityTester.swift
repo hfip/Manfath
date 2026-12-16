@@ -27,11 +27,11 @@ enum ReachabilityTester {
     // MARK: - Interface check
 
     private static func checkTunnelInterface() -> CheckResult {
-        let title = "واجهة النفق (utun)"
+        let title = L10n.text("check.interface.title")
         var interfaces: UnsafeMutablePointer<ifaddrs>?
         guard getifaddrs(&interfaces) == 0, let first = interfaces else {
             return CheckResult(title: title,
-                               detail: "تعذّر قراءة واجهات الشبكة.",
+                               detail: L10n.text("check.interface.readFailed"),
                                passed: false)
         }
         defer { freeifaddrs(interfaces) }
@@ -61,25 +61,25 @@ enum ReachabilityTester {
         if tunnelInterfaces.isEmpty {
             return CheckResult(title: title,
                                detail: found.isEmpty
-                                   ? "لا توجد واجهة utun نشطة. شغّل النفق أولاً."
-                                   : "وُجدت واجهات utun لكن بلا عنوان 10.7.x: \(found.joined(separator: "، "))",
+                                   ? L10n.text("check.interface.none")
+                                   : L10n.format("check.interface.wrongAddress", found.joined(separator: ", ")),
                                passed: false)
         }
         return CheckResult(title: title,
-                           detail: tunnelInterfaces.joined(separator: "، "),
+                           detail: tunnelInterfaces.joined(separator: ", "),
                            passed: true)
     }
 
     // MARK: - UDP loopback check
 
     private static func checkUDPLoopback() -> CheckResult {
-        let title = "رجوع حزمة UDP عبر النفق"
+        let title = L10n.text("check.udp.title")
         let payload = Array("manfath-ping-\(UInt32.random(in: 0...UInt32.max))".utf8)
 
         let fd = socket(AF_INET, SOCK_DGRAM, 0)
         guard fd >= 0 else {
             return CheckResult(title: title,
-                               detail: "تعذّر إنشاء مقبس UDP (errno \(errno)).",
+                               detail: L10n.format("check.udp.socketFailed", errno),
                                passed: false)
         }
         defer { close(fd) }
@@ -97,7 +97,7 @@ enum ReachabilityTester {
         }
         guard bindResult == 0 else {
             return CheckResult(title: title,
-                               detail: "تعذّر ربط مقبس UDP (errno \(errno)).",
+                               detail: L10n.format("check.udp.bindFailed", errno),
                                passed: false)
         }
 
@@ -111,7 +111,7 @@ enum ReachabilityTester {
         }
         guard nameResult == 0 else {
             return CheckResult(title: title,
-                               detail: "تعذّر معرفة منفذ المقبس (errno \(errno)).",
+                               detail: L10n.format("check.udp.portFailed", errno),
                                passed: false)
         }
         let port = boundAddress.sin_port // already network byte order
@@ -133,7 +133,7 @@ enum ReachabilityTester {
         }
         guard sent == payload.count else {
             return CheckResult(title: title,
-                               detail: "تعذّر إرسال الحزمة إلى \(TunnelManager.deviceAddress) (errno \(errno)).",
+                               detail: L10n.format("check.udp.sendFailed", TunnelManager.deviceAddress, errno),
                                passed: false)
         }
 
@@ -142,7 +142,7 @@ enum ReachabilityTester {
         let pollResult = poll(&pollDescriptor, 1, 1500)
         guard pollResult > 0, pollDescriptor.revents & Int16(POLLIN) != 0 else {
             return CheckResult(title: title,
-                               detail: "لم ترجع الحزمة خلال 1.5 ثانية. النفق غير مشغّل أو لا يمرّر الحزم.",
+                               detail: L10n.text("check.udp.timeout"),
                                passed: false)
         }
 
@@ -152,14 +152,14 @@ enum ReachabilityTester {
         }
         guard receivedCount > 0 else {
             return CheckResult(title: title,
-                               detail: "تعذّر استقبال الحزمة الراجعة (errno \(errno)).",
+                               detail: L10n.format("check.udp.receiveFailed", errno),
                                passed: false)
         }
         let matches = Array(received.prefix(receivedCount)) == payload
         return CheckResult(title: title,
                            detail: matches
-                               ? "رجعت الحزمة سليمة من \(TunnelManager.deviceAddress):\(UInt16(bigEndian: port))."
-                               : "رجعت حزمة لكن بمحتوى مختلف.",
+                               ? L10n.format("check.udp.returned", TunnelManager.deviceAddress, Int(UInt16(bigEndian: port)))
+                               : L10n.text("check.udp.mismatch"),
                            passed: matches)
     }
 }

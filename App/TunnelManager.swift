@@ -8,7 +8,10 @@ final class TunnelManager: ObservableObject {
 
     nonisolated static let deviceAddress = "10.7.0.1"
     private nonisolated static let providerBundleIdentifier = "com.manfath.app.tunnel"
-    private nonisolated static let localizedDescription = "منفذ"
+    private nonisolated static let localizedDescription = "Manfath"
+    /// Pre-1.1.0 configurations used the Arabic name; still match them
+    /// so the existing VPN configuration is reused, not duplicated.
+    private nonisolated static let legacyLocalizedDescription = "منفذ"
 
     @Published private(set) var status: NEVPNStatus = .invalid
     @Published private(set) var isConfigured = false
@@ -44,16 +47,16 @@ final class TunnelManager: ObservableObject {
 
     var statusText: String {
         if !isConfigured && status == .invalid {
-            return "غير مهيأ"
+            return L10n.text("status.notConfigured")
         }
         switch status {
-        case .invalid: return "غير مهيأ"
-        case .disconnected: return "منقطع"
-        case .connecting: return "يتصل…"
-        case .connected: return "متصل"
-        case .reasserting: return "إعادة اتصال…"
-        case .disconnecting: return "ينقطع…"
-        @unknown default: return "حالة غير معروفة"
+        case .invalid: return L10n.text("status.notConfigured")
+        case .disconnected: return L10n.text("status.disconnected")
+        case .connecting: return L10n.text("status.connecting")
+        case .connected: return L10n.text("status.connected")
+        case .reasserting: return L10n.text("status.reasserting")
+        case .disconnecting: return L10n.text("status.disconnecting")
+        @unknown default: return L10n.text("status.unknown")
         }
     }
 
@@ -80,13 +83,13 @@ final class TunnelManager: ObservableObject {
                 guard let self else { return }
                 switch result {
                 case .failure(let error):
-                    self.report(error, arabicMessage: "تعذّر تجهيز إعداد النفق.")
+                    self.report(error, message: L10n.text("error.prepareConfig"))
                 case .success(let manager):
                     do {
                         try manager.connection.startVPNTunnel()
-                        self.appendLog("طلب بدء النفق أُرسل إلى النظام.")
+                        self.appendLog(L10n.text("log.startRequested"))
                     } catch {
-                        self.report(error, arabicMessage: "تعذّر بدء النفق. تأكد أن التوقيع يحمل صلاحية VPN للإضافة والتطبيق معاً.")
+                        self.report(error, message: L10n.text("error.startTunnel"))
                     }
                 }
             }
@@ -95,7 +98,7 @@ final class TunnelManager: ObservableObject {
 
     func stop() {
         manager?.connection.stopVPNTunnel()
-        appendLog("طلب إيقاف النفق أُرسل إلى النظام.")
+        appendLog(L10n.text("log.stopRequested"))
     }
 
     // MARK: - Configuration
@@ -105,16 +108,16 @@ final class TunnelManager: ObservableObject {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 if let error {
-                    self.appendLog("تعذّر قراءة إعدادات VPN: \(error.localizedDescription)")
+                    self.appendLog(L10n.format("log.readConfigFailed", error.localizedDescription))
                     return
                 }
                 if let existing = Self.findOurManager(in: managers ?? []) {
                     self.manager = existing
                     self.isConfigured = true
                     self.applyStatus(existing.connection.status)
-                    self.appendLog("وُجد إعداد نفق محفوظ.")
+                    self.appendLog(L10n.text("log.foundConfig"))
                 } else {
-                    self.appendLog("لا يوجد إعداد نفق بعد؛ سيُنشأ عند أول تشغيل.")
+                    self.appendLog(L10n.text("log.noConfigYet"))
                 }
             }
         }
@@ -149,7 +152,7 @@ final class TunnelManager: ObservableObject {
                     Task { @MainActor [weak self] in
                         self?.manager = manager
                         self?.isConfigured = true
-                        self?.appendLog("حُفظ إعداد النفق وحُمّل من جديد.")
+                        self?.appendLog(L10n.text("log.configSaved"))
                     }
                     completion(.success(manager))
                 }
@@ -162,6 +165,7 @@ final class TunnelManager: ObservableObject {
             let proto = manager.protocolConfiguration as? NETunnelProviderProtocol
             return proto?.providerBundleIdentifier == providerBundleIdentifier
                 || manager.localizedDescription == localizedDescription
+                || manager.localizedDescription == legacyLocalizedDescription
         }
     }
 
@@ -178,13 +182,13 @@ final class TunnelManager: ObservableObject {
             connectedSince = nil
         }
         if previous != newStatus {
-            appendLog("تغيّرت الحالة: \(statusText)")
+            appendLog(L10n.format("log.statusChanged", statusText))
         }
     }
 
-    private func report(_ error: Error, arabicMessage: String) {
-        lastErrorMessage = arabicMessage
-        appendLog("\(arabicMessage) [\(error.localizedDescription)]")
+    private func report(_ error: Error, message: String) {
+        lastErrorMessage = message
+        appendLog("\(message) [\(error.localizedDescription)]")
     }
 
     func appendLog(_ message: String) {

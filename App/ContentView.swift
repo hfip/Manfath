@@ -32,9 +32,9 @@ struct ContentView: View {
 
     private var header: some View {
         VStack(spacing: 4) {
-            Text("منفذ")
+            Text("Manfath")
                 .font(.largeTitle.bold())
-            Text("نفق محلي داخل الجهاز")
+            Text(L10n.text("app.subtitle"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -51,7 +51,7 @@ struct ContentView: View {
                 .font(.title2.bold())
             if tunnel.isConnected, let since = tunnel.connectedSince {
                 TimelineView(.periodic(from: since, by: 1)) { context in
-                    Text("مدة الاتصال: \(durationText(from: since, to: context.date))")
+                    Text(L10n.format("connection.duration", durationText(from: since, to: context.date)))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
@@ -72,7 +72,7 @@ struct ContentView: View {
                     ProgressView()
                         .tint(.white)
                 }
-                Text(tunnel.isConnected || tunnel.isBusy ? "إيقاف النفق" : "تشغيل النفق")
+                Text(L10n.text(tunnel.isConnected || tunnel.isBusy ? "button.stopTunnel" : "button.startTunnel"))
                     .font(.headline)
             }
             .frame(maxWidth: .infinity)
@@ -86,7 +86,7 @@ struct ContentView: View {
     private var addressCard: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text("عنوان الجهاز داخل النفق")
+                Text(L10n.text("address.title"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Text(TunnelManager.deviceAddress)
@@ -98,9 +98,9 @@ struct ContentView: View {
             Button {
                 UIPasteboard.general.string = TunnelManager.deviceAddress
                 copiedAddress = true
-                tunnel.appendLog("نُسخ العنوان \(TunnelManager.deviceAddress).")
+                tunnel.appendLog(L10n.format("log.addressCopied", TunnelManager.deviceAddress))
             } label: {
-                Label(copiedAddress ? "نُسخ" : "نسخ",
+                Label(L10n.text(copiedAddress ? "button.copied" : "button.copy"),
                       systemImage: copiedAddress ? "checkmark" : "doc.on.doc")
             }
             .buttonStyle(.bordered)
@@ -112,7 +112,7 @@ struct ContentView: View {
     private var testCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("اختبار الوصول")
+                Text(L10n.text("test.title"))
                     .font(.headline)
                 Spacer()
                 Button {
@@ -121,14 +121,14 @@ struct ContentView: View {
                     if isTesting {
                         ProgressView()
                     } else {
-                        Text("اختبر الآن")
+                        Text(L10n.text("button.testNow"))
                     }
                 }
                 .buttonStyle(.bordered)
                 .disabled(isTesting)
             }
             if checkResults.isEmpty {
-                Text("يفحص وجود واجهة النفق ورجوع حزمة UDP عبره فعلياً.")
+                Text(L10n.text("test.description"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
@@ -166,7 +166,7 @@ struct ContentView: View {
             }
             .frame(maxHeight: 220)
         } label: {
-            Text("السجل")
+            Text(L10n.text("log.title"))
                 .font(.headline)
         }
         .padding(16)
@@ -174,7 +174,7 @@ struct ContentView: View {
     }
 
     private var footnote: some View {
-        Text("هذا نفق محلي: لا يغيّر عنوان IP العام ولا يمرّر حركة الإنترنت. أدوات المطور قد تحتاج أيضاً إلى اقتران بالجهاز واتصال Wi‑Fi وDeveloper Mode.")
+        Text(L10n.text("footnote.local"))
             .font(.footnote)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -185,9 +185,9 @@ struct ContentView: View {
         ReachabilityTester.run { results in
             checkResults = results
             isTesting = false
-            let summary = results.map { "\($0.title): \($0.passed ? "ناجح" : "فاشل")" }
-                .joined(separator: "، ")
-            tunnel.appendLog("اختبار الوصول — \(summary)")
+            let summary = results.map { "\($0.title): \(L10n.text($0.passed ? "test.passed" : "test.failed"))" }
+                .joined(separator: ", ")
+            tunnel.appendLog(L10n.format("log.testSummary", summary))
         }
     }
 
